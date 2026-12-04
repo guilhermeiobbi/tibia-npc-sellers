@@ -20,12 +20,15 @@ def _path(env, *parts):
 CANARY = _path('CANARY_DIR', 'vendor', 'canary')
 CLIENT = _path('CLIENT_DIR', 'vendor', 'tibia-client')
 NPC_LUA = os.path.join(CANARY, 'data-otservbr-global', 'npc')
+NPC_SPAWNS = os.path.join(CANARY, 'data-otservbr-global', 'world', 'otservbr-npc.xml')
+HOUSES = os.path.join(CANARY, 'data-otservbr-global', 'world', 'otservbr-house.xml')
 ASSETS = os.path.join(CLIENT, 'assets')
 
 # --- intermediários: descartáveis, refeitos a cada rebuild
 WORK = _path('WORK_DIR', 'work')
 NPCS_RAW = os.path.join(WORK, 'npcs_raw.json')
 OBJS = os.path.join(WORK, 'objs.json')
+LOCATIONS = os.path.join(WORK, 'npc_locations.json')
 DATA = os.path.join(WORK, 'data.json')
 ATLAS_PNG = os.path.join(WORK, 'atlas.png')
 ATLAS_WEBP = os.path.join(WORK, 'atlas.webp')

@@ -28,6 +28,16 @@ def load_meta():
     return meta['featured'], meta['notes']
 
 
+def load_locations():
+    """Cidade de cada NPC, do locate.py. Opcional: sem o arquivo, o site
+    só não mostra a localidade."""
+    try:
+        return json.load(open(config.LOCATIONS, encoding='utf-8'))
+    except FileNotFoundError:
+        print('  aviso: sem %s (rode locate.py) — NPCs sem localidade' % config.LOCATIONS)
+        return {}
+
+
 def merge_npcs(npcs):
     """Agrupa por nome de NPC: {nome: {'s': {id: preço}, 'b': {id: preço}}}."""
     merged = {}
@@ -69,7 +79,7 @@ def build_atlas(ids, idx, objs):
     return atlas
 
 
-def build_payload(merged, names, ids, idx, featured, notes):
+def build_payload(merged, names, ids, idx, featured, notes, locations=None):
     """O objeto que o template consome. Chaves curtas: o JSON vai inline no HTML."""
     known = [n for n in featured if n in merged]
     for n in featured:
@@ -88,6 +98,9 @@ def build_payload(merged, names, ids, idx, featured, notes):
             e['g'] = note['g']
         if 'note' in note:
             e['t'] = note['note']
+        loc = note.get('loc') or (locations or {}).get(n)   # npc_meta.json ganha
+        if loc:
+            e['l'] = loc
         out['npcs'].append(e)
     return out
 
@@ -115,7 +128,7 @@ if __name__ == '__main__':
     atlas.save(config.ATLAS_PNG, optimize=True)
     atlas.save(config.ATLAS_WEBP, lossless=True, quality=100, method=6)
 
-    out = build_payload(merged, names, ids, idx, featured, notes)
+    out = build_payload(merged, names, ids, idx, featured, notes, load_locations())
     json.dump(out, open(config.DATA, 'w', encoding='utf-8'),
               ensure_ascii=False, separators=(',', ':'))
     print('%d itens, %d npcs — data %d KB, webp %d KB (png %d KB)'

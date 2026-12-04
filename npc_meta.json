@@ -16,29 +16,36 @@
   "notes": {
     "Rashid": {
       "g": "rashid",
-      "note": "Mercador viajante: seg Svargrond, ter Liberty Bay, qua Port Hope, qui Ankrahmun, sex Darashia, sáb Edron, dom Carlin. Exige a quest The Travelling Trader."
+      "note": "Mercador viajante: seg Svargrond, ter Liberty Bay, qua Port Hope, qui Ankrahmun, sex Darashia, sáb Edron, dom Carlin. Exige a quest The Travelling Trader.",
+      "loc": "itinerante"
     },
     "Nah'Bob": {
       "g": "blue",
-      "note": "Blue Djinn — equipamentos. Fica em Ashta'daramai. Exige a Blue Djinn Quest (facção Marid)."
+      "note": "Blue Djinn — equipamentos. Fica em Ashta'daramai. Exige a Blue Djinn Quest (facção Marid).",
+      "loc": "Ashta'daramai"
     },
     "Haroun": {
       "g": "blue",
-      "note": "Blue Djinn — itens mágicos. Fica em Ashta'daramai. Exige a Blue Djinn Quest (facção Marid)."
+      "note": "Blue Djinn — itens mágicos. Fica em Ashta'daramai. Exige a Blue Djinn Quest (facção Marid).",
+      "loc": "Ashta'daramai"
     },
     "Alesar": {
       "g": "green",
-      "note": "Green Djinn — equipamentos. Fica em Mal'ouquah. Exige a Green Djinn Quest (facção Efreet)."
+      "note": "Green Djinn — equipamentos. Fica em Mal'ouquah. Exige a Green Djinn Quest (facção Efreet).",
+      "loc": "Mal'ouquah"
     },
     "Yaman": {
       "g": "green",
-      "note": "Green Djinn — itens mágicos. Fica em Mal'ouquah. Exige a Green Djinn Quest (facção Efreet)."
+      "note": "Green Djinn — itens mágicos. Fica em Mal'ouquah. Exige a Green Djinn Quest (facção Efreet).",
+      "loc": "Mal'ouquah"
     },
     "Esrik": {
-      "note": "Farmine. Só negocia depois de avançar na quest The New Frontier."
+      "note": "Farmine. Só negocia depois de avançar na quest The New Frontier.",
+      "loc": "Farmine"
     },
     "Yasir": {
-      "note": "Compra produtos de criatura. Aparece aleatoriamente em Ankrahmun, Carlin ou Liberty Bay — não é todo dia."
+      "note": "Compra produtos de criatura. Aparece aleatoriamente em Ankrahmun, Carlin ou Liberty Bay — não é todo dia.",
+      "loc": "itinerante"
     },
     "Grizzly Adams": {
       "note": "Port Hope (Paw and Fur Society). A lista liberada depende do seu rank na Killing in the Name of…"
@@ -48,6 +55,9 @@
     },
     "Flint": {
       "note": "Rathleton (Oramond)."
+    },
+    "Mortimer": {
+      "loc": "Northport"
     }
   }
 }

@@ -11,7 +11,8 @@ Tibia global.
 
 ## O que dá pra fazer
 
-- **Buscar um item** e ver todos os compradores, com o melhor preço em dourado.
+- **Buscar um item** e ver todos os compradores, com o melhor preço em dourado
+  e a cidade de cada NPC.
 - **Abrir um NPC** e ver o catálogo dele inteiro, filtrável e ordenável — tanto
   o que ele compra quanto o que ele vende.
 - **Favoritar itens** (★). Ficam salvos no navegador e a lista mostra os preços
@@ -42,11 +43,12 @@ O Pages serve a raiz do branch `main`. Push no `main` publica.
 index.html        o site gerado — é isso que o Pages publica
 template.html     a fonte do site (HTML, CSS e JS), com dois marcadores
                   que o build preenche: /*ATLAS*/ e /*DATA*/
-npc_meta.json     curadoria manual: quais NPCs vão em destaque e as notas
-                  sobre localização e quests
+npc_meta.json     curadoria manual: quais NPCs vão em destaque, as notas
+                  sobre localização e quests, e correções de cidade ("loc")
 
 config.py         todos os caminhos do pipeline, num lugar só
 parse.py          etapa 1 — lojas dos NPCs
+locate.py         etapa 1b — cidade de cada NPC (spawn + casas do mapa)
 appear.py         etapa 2 — item id -> sprite ids
 sprites.py        módulo — descomprime as sheets e recorta sprites
 build_data.py     etapa 3 — junta tudo: data.json + atlas
@@ -87,6 +89,7 @@ export CLIENT_DIR=~/src/tibia-client
 
 ```bash
 python3 parse.py        # .lua        -> work/npcs_raw.json
+python3 locate.py       # spawn+casas -> work/npc_locations.json
 python3 appear.py       # .dat        -> work/objs.json
 python3 build_data.py   # + sprites   -> work/data.json, work/atlas.webp
 python3 build_html.py   # + template  -> index.html
@@ -139,6 +142,16 @@ Por isso os favoritos guardam o **nome** do item, não o índice. Se guardassem 
 Ficam em `localStorage`, na chave `ondevender.fav.v1`; itens que sumirem dos
 dados são ignorados na hora de exibir, mas continuam salvos — se voltarem,
 voltam sozinhos.
+
+**A cidade do NPC é deduzida, não declarada.** O Canary não diz em que
+cidade um NPC fica, só onde ele nasce (`world/otservbr-npc.xml`). O
+`locate.py` pega a casa mais próxima no `world/otservbr-house.xml` — cada casa
+tem o id da cidade — e usa a cidade dela. Até 60 sqm é "Thais"; até 150,
+"arredores de Thais"; mais longe que isso o NPC fica sem cidade, em vez de
+ganhar um palpite errado. Lugares sem casas (Rookgaard, Feyrist, Roshamuul,
+Gnomprona) entram como pontos fixos no próprio script. Quando a dedução erra,
+ou o NPC não tem lugar fixo (Rashid, Yasir, os Djinns), o campo `"loc"` no
+`npc_meta.json` manda.
 
 **O `appearances.dat` é protobuf sem schema.** O `.proto` não vem junto, então
 o `appear.py` percorre os campos crus pelo número em vez de tentar
